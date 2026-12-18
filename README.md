@@ -72,7 +72,7 @@ vehicle returns to `armed` and auto-disarms.
 * **Fault scenarios**: `Simulation.faults.add(device, kind, start, end, magnitude)`
   with kinds `dropout`, `stuck`, `bias`, `noise`, `dead`, `degraded`, `jump`.
 
-Every module uses classical estimation and control; there are no learned models.
+Every module uses classical estimation and control algorithms (complementary and Kalman filtering, PID, geometric guidance).
 
 ## License
 
