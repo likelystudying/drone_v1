@@ -24,8 +24,8 @@ class PositionController:
         self.max_thrust = max_thrust_n
         xy = PIDGains(config.vel_kp_xy, config.vel_ki_xy, config.vel_kd_xy)
         self.vel_pid = [
-            PID(xy, output_limit=config.max_accel_xy, integral_limit=2.0, derivative_alpha=0.3),
-            PID(xy, output_limit=config.max_accel_xy, integral_limit=2.0, derivative_alpha=0.3),
+            PID(xy, output_limit=config.max_accel_xy, integral_limit=10.0, derivative_alpha=0.3),
+            PID(xy, output_limit=config.max_accel_xy, integral_limit=10.0, derivative_alpha=0.3),
             PID(PIDGains(config.vel_kp_z, config.vel_ki_z, 0.0), output_limit=GRAVITY * 0.8, integral_limit=4.0),
         ]
         self.last_velocity_sp = np.zeros(3)

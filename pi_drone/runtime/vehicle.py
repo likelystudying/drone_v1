@@ -68,6 +68,7 @@ class Vehicle:
         self.commands = CommandQueue()
         self.watchdog = Watchdog(config.safety.watchdog_timeout_s, clock)
         self.manual_setpoint = Setpoint(velocity=(0.0, 0.0, 0.0))
+        self.manual_source = "rc"
         self.last_nav = NavState(0.0, Pose(), Velocity())
         self.last_perception = Perception(0.0)
         self.last_sensors = SensorSnapshot(0.0)
@@ -196,6 +197,7 @@ class Vehicle:
         if kind is CommandKind.MANUAL:
             a = command.args
             self.manual_setpoint = Setpoint(velocity=(float(a.get("vn", 0.0)), float(a.get("ve", 0.0)), float(a.get("vd", 0.0))), yaw_rate=a.get("yaw_rate"))
+            self.manual_source = "gcs"
             if self.mode is not M.MANUAL:
                 return self.modes.try_transition(M.MANUAL, now, "operator manual")
             return True
@@ -246,9 +248,13 @@ class Vehicle:
             self.modes.try_transition(M.RTL, now, "failsafe rtl")
 
     def _manual_setpoint(self) -> Setpoint:
+        """Ground-station velocity command, unless the pilot moves the sticks (RC overrides)."""
         rc = self.last_sensors.rc
         if rc is None or not rc.link_ok:
             return self.manual_setpoint
+        if self.manual_source == "gcs" and max(abs(rc.channel(i)) for i in range(4)) < 0.05:
+            return self.manual_setpoint
+        self.manual_source = "rc"
         c = self.config.control
         yaw = self.last_nav.pose.yaw
         fwd, right = rc.channel(RC_PITCH) * 5.0, rc.channel(RC_ROLL) * 5.0

@@ -71,6 +71,7 @@ class MissionExecutive(AutonomyPolicy):
         self.terrain_offset = 0.0
         self.energy = EnergyMonitor(mission.default_speed, land_speed) if energy_check else None
         self.returning = False
+        self._terrain_warned = False
         self._status = PolicyStatus()
 
     def start(self, context: AutonomyContext) -> None:
@@ -79,6 +80,7 @@ class MissionExecutive(AutonomyPolicy):
         self.current = None
         self.returning = False
         self.terrain_offset = 0.0
+        self._terrain_warned = False
         self._status = PolicyStatus(message="started")
 
     def _build(self, task: Task) -> Behavior:
@@ -108,9 +110,14 @@ class MissionExecutive(AutonomyPolicy):
         return True
 
     def _handle_hazards(self, ctx: AutonomyContext) -> None:
-        if "terrain_close" in ctx.perception.hazards and isinstance(self.current, GoTo):
+        """Climb once per terrain warning (on its rising edge), then re-plan the leg."""
+        terrain = "terrain_close" in ctx.perception.hazards
+        rising = terrain and not self._terrain_warned
+        self._terrain_warned = terrain
+        if rising and isinstance(self.current, GoTo):
             self.terrain_offset += self.climb_on_terrain_m
             self.current.target[2] -= self.climb_on_terrain_m
+            self.current.start_point = ctx.nav.pose.position()  # re-plan the leg from here
             ctx.blackboard["terrain_climbs"] = int(ctx.blackboard.get("terrain_climbs", 0)) + 1
 
     def _check_energy(self, ctx: AutonomyContext) -> None:
