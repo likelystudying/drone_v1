@@ -1,0 +1,55 @@
+{
+  "name": "orbit_inspection",
+  "default_altitude": 8.0,
+  "default_speed": 3.0,
+  "acceptance_radius": 1.0,
+  "tasks": [
+    {
+      "kind": "takeoff",
+      "params": {
+        "altitude": 8.0
+      },
+      "name": "takeoff"
+    },
+    {
+      "kind": "goto",
+      "params": {
+        "x": 15.0,
+        "y": 0.0
+      },
+      "name": "goto"
+    },
+    {
+      "kind": "orbit",
+      "params": {
+        "center": [
+          25.0,
+          0.0
+        ],
+        "radius": 10.0,
+        "laps": 1,
+        "points": 12
+      },
+      "name": "orbit"
+    },
+    {
+      "kind": "yaw",
+      "params": {
+        "heading": 3.14159
+      },
+      "name": "yaw"
+    },
+    {
+      "kind": "loiter",
+      "params": {
+        "duration": 3.0
+      },
+      "name": "loiter"
+    },
+    {
+      "kind": "rtl",
+      "params": {},
+      "name": "rtl"
+    }
+  ]
+}

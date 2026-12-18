@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pi-drone-sim"
+version = "0.1.0"
+description = "Quadcopter flight stack for Raspberry Pi with fully simulated hardware"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pi-drone = "pi_drone.runtime.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pi_drone*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

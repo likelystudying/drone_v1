@@ -1,0 +1,52 @@
+{
+  "name": "box",
+  "default_altitude": 10.0,
+  "default_speed": 4.0,
+  "acceptance_radius": 1.0,
+  "tasks": [
+    {
+      "kind": "takeoff",
+      "params": {
+        "altitude": 10.0
+      },
+      "name": "takeoff"
+    },
+    {
+      "kind": "goto",
+      "params": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "name": "goto"
+    },
+    {
+      "kind": "goto",
+      "params": {
+        "x": 20.0,
+        "y": 20.0
+      },
+      "name": "goto"
+    },
+    {
+      "kind": "goto",
+      "params": {
+        "x": 0.0,
+        "y": 20.0
+      },
+      "name": "goto"
+    },
+    {
+      "kind": "goto",
+      "params": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "name": "goto"
+    },
+    {
+      "kind": "land",
+      "params": {},
+      "name": "land"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "field_survey",
+  "default_altitude": 12.0,
+  "default_speed": 5.0,
+  "acceptance_radius": 1.5,
+  "tasks": [
+    {
+      "kind": "takeoff",
+      "params": {
+        "altitude": 12.0
+      },
+      "name": "takeoff"
+    },
+    {
+      "kind": "survey",
+      "params": {
+        "origin": [
+          10.0,
+          -20.0
+        ],
+        "width": 60.0,
+        "height": 40.0,
+        "spacing": 10.0
+      },
+      "name": "survey"
+    },
+    {
+      "kind": "rtl",
+      "params": {},
+      "name": "rtl"
+    }
+  ]
+}
